@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GeneralsArena: Evaluating End-to-End Agent Systems through Persistent Real-Time Competition. Experimental results, leaderboards, and match replays.">
+  <title>GeneralsArena</title>
+  <link rel="stylesheet" href="./style.css?v=11">
+</head>
+<body>
+  <header class="topbar">
+    <h1>GeneralsArena</h1>
+    <div class="topbar-actions">
+      <nav class="view-tabs" aria-label="Primary navigation">
+        <button class="active" data-view="overview">Overview</button>
+        <button data-view="leaderboards">Leaderboards</button>
+        <button data-view="records">Match Replays</button>
+      </nav>
+      <div class="topbar-status">
+        <span id="connection-dot" class="connection-dot"></span>
+        <span id="global-status">Loading results…</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="overview-view" class="overview-view">
+    <section class="cover">
+      <div class="cover-copy">
+        <span class="eyebrow">END-TO-END AGENT EVALUATION</span>
+        <h2><span>Generals</span><span>Arena</span></h2>
+        <p>Evaluating End-to-End Agent Systems through Persistent Real-Time Competition</p>
+        <p class="cover-context">Runtime service × harness × fixed strategy prompt. Two entrants compete to capture the enemy Capital while the game advances during inference and communication.</p>
+      </div>
+      <figure class="method-figure">
+        <img src="./assets/method.png?v=3" alt="GeneralsArena evaluation framework">
+        <figcaption>Each entrant combines a runtime service, a harness, and a strategy prompt. Match outcomes update Rating; pre-match API probes measure availability for ESR. The figure shows selected entrants and matches; full results appear in Leaderboards.</figcaption>
+      </figure>
+      <button id="scroll-overview" class="scroll-cue" aria-label="View representative matches">↓</button>
+    </section>
+    <section class="featured-section">
+      <div class="section-heading"><span class="eyebrow">REPRESENTATIVE MATCHES</span><h2>Competition in progress</h2><p>Eight decisive games sampled from the three main evaluations and two protocol comparisons.</p></div>
+      <div id="featured-grid" class="featured-grid"></div>
+    </section>
+  </main>
+
+  <section id="records-view" class="records-view" hidden>
+    <nav id="group-tabs" class="group-tabs" aria-label="Evaluation groups"></nav>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-heading">
+          <h2 id="group-title">Evaluation</h2>
+          <button id="refresh" class="icon-button" title="Refresh">↻</button>
+        </div>
+        <label class="search">
+          <span>⌕</span>
+          <input id="search" type="search" placeholder="Search matches">
+        </label>
+        <label class="participant-filter">
+          <span>Entrant</span>
+          <select id="participant-filter">
+            <option value="">All entrants</option>
+          </select>
+        </label>
+        <label class="status-filter">
+          <span>Status</span>
+          <select id="status-filter">
+            <option value="*">All</option>
+            <option value="completed">Completed</option>
+            <option value="failed">Failed</option>
+          </select>
+        </label>
+        <label class="outcome-filter">
+          <span>Outcome</span>
+          <select id="outcome-filter">
+            <option value="*">All</option>
+            <option value="draw">Draw</option>
+            <option value="decisive">Decisive</option>
+          </select>
+        </label>
+        <label class="tick-filter">
+          <span>Final tick</span>
+          <span class="tick-range"><input id="tick-min" type="number" min="0" placeholder="Min"><i>–</i><input id="tick-max" type="number" min="0" placeholder="Max"></span>
+        </label>
+        <section class="artifact-section">
+          <h3>Matches</h3>
+          <div id="runs" class="artifact-list"></div>
+          <div class="pager">
+            <button id="previous-runs" class="icon-button" title="Previous page">‹</button>
+            <span id="run-page-label">0–0 / 0</span>
+            <button id="next-runs" class="icon-button" title="Next page">›</button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="content">
+        <div id="welcome" class="welcome panel">
+          <div class="welcome-mark">⌁</div>
+          <h2>Select a match</h2>
+          <p>Inspect the replay, recent decisions, and key events.</p>
+        </div>
+
+        <div id="run-view" hidden>
+          <div class="workspace">
+            <section class="panel board-panel">
+              <div class="board-heading">
+                <div>
+                  <span class="eyebrow">REPLAY</span>
+                  <strong id="frame-label">Waiting for replay</strong>
+                </div>
+                <div class="playback">
+                  <button id="previous" class="icon-button" title="Previous tick">‹</button>
+                  <button id="play" class="icon-button" title="Play">▶</button>
+                  <button id="next" class="icon-button" title="Next tick">›</button>
+                  <label class="speed-control">
+                    <span>Speed</span>
+                    <select id="playback-speed">
+                      <option value="1">1×</option>
+                      <option value="2">2×</option>
+                      <option value="4">4×</option>
+                      <option value="8">8×</option>
+                      <option value="16">16×</option>
+                      <option value="32" selected>32×</option>
+                      <option value="64">64×</option>
+                      <option value="128">128×</option>
+                    </select>
+                  </label>
+                  <span id="replay-mode" class="replay-mode">Exact replay</span>
+                </div>
+              </div>
+              <div class="canvas-wrap">
+                <canvas id="board" width="900" height="900"></canvas>
+                <div id="board-empty" class="board-empty">No replay loaded</div>
+              </div>
+              <div class="timeline-row">
+                <input
+                  id="timeline"
+                  type="range"
+                  min="0"
+                  max="0"
+                  value="0"
+                  list="timeline-marks"
+                >
+                <datalist id="timeline-marks"></datalist>
+                <label class="tick-control">
+                  <span>Tick</span>
+                  <input id="tick-input" type="number" min="0" max="0" value="0">
+                </label>
+                <output id="timeline-count">/ 0</output>
+              </div>
+              <div id="players" class="player-strip"></div>
+            </section>
+
+            <section class="panel inspector">
+              <div class="tabs" role="tablist">
+                <button data-tab="info" class="active">Overview</button>
+                <button data-tab="events">Key Events</button>
+                <button data-tab="decisions">Recent Decisions</button>
+                <button data-tab="agents">Models / Agents</button>
+              </div>
+              <div id="detail" class="detail"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <main id="leaderboards-view" class="leaderboards-view" hidden>
+    <aside class="tournament-sidebar">
+      <div class="tournament-sidebar-heading">
+        <div>
+          <span class="eyebrow">TOURNAMENTS</span>
+          <h2>Evaluations</h2>
+        </div>
+        <button id="refresh-leaderboards" class="icon-button" title="Refresh">↻</button>
+      </div>
+      <div id="tournament-list" class="tournament-list"></div>
+    </aside>
+    <section id="leaderboard-detail" class="leaderboard-detail"></section>
+  </main>
+
+  <script src="./app.js?v=11"></script>
+</body>
+</html>
