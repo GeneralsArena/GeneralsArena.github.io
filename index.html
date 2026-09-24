@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="GeneralsArena: Evaluating End-to-End Agent Systems through Persistent Real-Time Competition. Experimental results, leaderboards, and match replays.">
   <title>GeneralsArena</title>
-  <link rel="stylesheet" href="./style.css?v=11">
+  <link rel="stylesheet" href="./style.css?v=14">
 </head>
 <body>
   <header class="topbar">
@@ -32,8 +32,7 @@
         <p class="cover-context">Runtime service × harness × fixed strategy prompt. Two entrants compete to capture the enemy Capital while the game advances during inference and communication.</p>
       </div>
       <figure class="method-figure">
-        <img src="./assets/method.png?v=3" alt="GeneralsArena evaluation framework">
-        <figcaption>Each entrant combines a runtime service, a harness, and a strategy prompt. Match outcomes update Rating; pre-match API probes measure availability for ESR. The figure shows selected entrants and matches; full results appear in Leaderboards.</figcaption>
+        <iframe id="rules-tutorial" src="./assets/tutorial.html?v=4" title="GeneralsArena animated rules tutorial" allow="fullscreen" allowfullscreen></iframe>
       </figure>
       <button id="scroll-overview" class="scroll-cue" aria-label="View representative matches">↓</button>
     </section>
@@ -180,6 +179,6 @@
     <section id="leaderboard-detail" class="leaderboard-detail"></section>
   </main>
 
-  <script src="./app.js?v=11"></script>
+  <script src="./app.js?v=13"></script>
 </body>
 </html>

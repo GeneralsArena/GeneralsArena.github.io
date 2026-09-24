@@ -719,3 +719,15 @@ async function initialize() {
 }
 
 initialize();
+
+// Keep the self-contained rules tutorial sized to its content and pause offscreen.
+const rulesTutorial = document.querySelector('#rules-tutorial');
+window.addEventListener('message', event => {
+  if (event.origin !== location.origin || event.source !== rulesTutorial.contentWindow) return;
+  if (event.data?.type === 'generalsarena:height' && Number.isFinite(event.data.height)) {
+    rulesTutorial.style.height = `${Math.max(200, Math.min(1800, event.data.height))}px`;
+  }
+});
+new IntersectionObserver(entries => {
+  if (!entries[0].isIntersecting) rulesTutorial.contentWindow.postMessage({ type: 'generalsarena:pause' }, location.origin);
+}).observe(rulesTutorial);

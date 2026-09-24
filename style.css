@@ -1782,3 +1782,8 @@ tr.winner { background: var(--accent-dim); }
     grid-column: 1 / -1;
   }
 }
+
+/* Preserve the original overview figure; only add a compact playback strip. */
+.method-figure iframe { display:block; width:100%; height:auto; aspect-ratio:16 / 9; border:0; background:white; }
+
+.method-figure { padding:clamp(10px, 1vw, 16px); }
