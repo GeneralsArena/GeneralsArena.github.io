@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <title>Replays &amp; Match Ledger — GeneralsArena</title>
+  <meta name="description" content="Watch all 300 Real-Time Championship replays and 12 protocol contrast samples in 3D/2D, or search all 7,900 rated match records.">
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/shell.css">
+  <link rel="stylesheet" href="./assets/css/pages.css">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="shell site-nav__inner">
+      <a class="site-brand" aria-label="GeneralsArena" href="./index.html" data-nav-href="./index.html">
+        <svg class="site-brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <polygon points="16,8 23,12 23,20 16,24 9,20 9,12" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="16" cy="16" r="2.6" fill="currentColor" />
+        </svg>
+        <span>
+          <span class="site-brand__name">GeneralsArena</span>
+          <span class="site-brand__sub" data-i18n="nav.brandSub">Real-Time Agent Platform</span>
+        </span>
+      </a>
+
+      <nav class="nav-primary" aria-label="Primary navigation" data-i18n-aria="aria.primaryNav">
+        <a href="./index.html" data-page-nav="overview" data-nav-href="./index.html" data-i18n="nav.overview">Overview</a>
+        <a href="./replays.html" data-page-nav="replays" data-nav-href="./replays.html" data-i18n="nav.replays">Replays</a>
+        <a href="./tournaments.html" data-page-nav="tournaments" data-nav-href="./tournaments.html" data-i18n="nav.tournaments">Tournaments</a>
+      </nav>
+
+      <div class="nav-sec-wrap" id="ga-sec-dir">
+        <button type="button" class="nav-sec-trigger" id="ga-sec-trigger" aria-expanded="false" aria-controls="ga-sec-rail">
+          <span class="nav-sec-dot" aria-hidden="true"></span>
+          <span data-i18n="nav.sections">Sections</span>
+          <span class="nav-sec-current" id="ga-sec-current">Theatre</span>
+          <span class="nav-sec-chevron" aria-hidden="true">▸</span>
+        </button>
+        <div class="nav-sec-rail" id="ga-sec-rail" aria-hidden="true"></div>
+      </div>
+
+      <div class="nav-tools">
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="aria.language">
+          <button type="button" data-lang-btn="en" class="is-active">EN</button>
+          <button type="button" data-lang-btn="zh">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="subnav-strip" aria-label="Page sections" data-i18n-aria="aria.pageSections">
+    <div class="subnav-strip__wrap">
+      <div class="subnav-strip__inner" id="ga-subnav-inner"></div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="page-hero">
+      <div class="page-hero__bg" aria-hidden="true"></div>
+      <div class="page-hero__scrim" aria-hidden="true"></div>
+      <div class="shell page-hero__inner">
+        <div class="page-hero__copy">
+          <p class="page-hero__kicker" data-i18n="replays.kicker">300 Championship Replays · 12 Contrast Samples · 7,900 Rated Matches</p>
+          <h1 data-i18n="replays.title">Replays &amp; Complete Match Ledger</h1>
+          <p data-i18n="replays.lead">Play all 300 Real-Time Championship matches on demand, inspect 12 curated protocol and stack contrast replays, or search the full 7,900-match rated archive.</p>
+          <a class="page-hero__back" href="./index.html" data-nav-href="./index.html"><span aria-hidden="true">←</span> <span data-i18n="nav.backOverview">Back to Overview</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="theatre" class="band-projection">
+      <div class="shell">
+        <div class="sec-head">
+          <div class="sec-head__copy">
+            <div class="sec-eyebrow" data-i18n="replays.theatreEyebrow">01 · Projection Stage</div>
+            <h2 data-i18n="replays.theatreTitle">Live 3D &amp; 2D Match Theatre</h2>
+            <p class="sec-sub" data-i18n="replays.theatreDesc">Inspect omniscient state or each seat's real Fog-of-War perspective with timeline event diamonds.</p>
+          </div>
+        </div>
+        <div id="ga-replays-theatre"></div>
+      </div>
+    </section>
+
+    <section id="archive" class="band band--paper">
+      <div class="shell">
+        <div class="sec-head">
+          <div class="sec-head__copy">
+            <div class="sec-eyebrow" data-i18n="replays.archEyebrow">02 · Flagship Season Archive</div>
+            <h2 data-i18n="replays.archTitle">All 300 Real-Time Championship Matches</h2>
+            <p class="sec-sub" data-i18n="replays.archDesc">Start from six highlighted duels or search and play every single rated match from the 16-model flagship season (216 Capital captures, 3 resignations, 81 timeouts).</p>
+          </div>
+        </div>
+
+        <div class="replay-featured-strip" id="ga-archive-featured" aria-label="Featured Championship Replays" data-i18n-aria="aria.featuredChampReplays"></div>
+
+        <div class="archive-panel">
+          <div class="ledger-toolbar">
+            <div class="ledger-filters">
+              <input type="search" class="field-input" id="ga-arch-search" data-i18n-placeholder="champ.searchPh" placeholder="Filter by model or match #…" aria-label="Search Championship matches" data-i18n-aria="aria.searchChampMatches">
+              <select class="field-select" id="ga-arch-outcome" aria-label="Filter outcome" data-i18n-aria="aria.filterOutcome">
+                <option value="all" data-i18n="replays.archAll">All outcomes (300)</option>
+                <option value="0" data-i18n="replays.archCap">Capital Capture (216)</option>
+                <option value="1" data-i18n="replays.archRes">Resignation (3)</option>
+                <option value="2" data-i18n="replays.archTo">Clock Limit (81)</option>
+              </select>
+              <select class="field-select" id="ga-arch-sort" aria-label="Sort matches" data-i18n-aria="aria.sortMatches">
+                <option value="num" data-i18n="replays.sortNum">Sort: Match #</option>
+                <option value="fast" data-i18n="replays.sortFast">Sort: Shortest</option>
+                <option value="long" data-i18n="replays.sortLong">Sort: Longest</option>
+                <option value="ops" data-i18n="replays.sortOps">Sort: Most Ops</option>
+              </select>
+            </div>
+            <span class="mono" id="ga-arch-count" style="font-size:0.78rem;color:var(--muted)">300 matches</span>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="ledger.colId">Match</th>
+                  <th data-i18n="ledger.colMatchup">Matchup</th>
+                  <th data-i18n="ledger.colOutcome">Outcome</th>
+                  <th class="num-col" data-i18n="ledger.colTicks">Ticks</th>
+                  <th class="num-col" data-i18n="ledger.colDuration">Duration</th>
+                  <th class="num-col" data-i18n="replays.colOps">Ops</th>
+                  <th style="text-align:right" data-i18n="ledger.colInspect">Play / Report</th>
+                </tr>
+              </thead>
+              <tbody id="ga-arch-body"></tbody>
+            </table>
+          </div>
+
+          <div class="ledger-pager">
+            <span id="ga-arch-info" class="mono"></span>
+            <div class="ledger-pager__btns">
+              <button type="button" class="btn btn--ghost btn--sm" id="ga-arch-prev" data-i18n="ledger.prev">← Prev</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="ga-arch-next" data-i18n="ledger.next">Next →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contrast" class="band band--tint">
+      <div class="shell">
+        <div class="sec-head">
+          <div class="sec-head__copy">
+            <div class="sec-eyebrow" data-i18n="replays.conEyebrow">03 · Protocol &amp; Stack Analysis</div>
+            <h2 data-i18n="replays.conTitle">12 Contrast-Season Sample Replays</h2>
+            <p class="sec-sub" data-i18n="replays.conDesc">Representative replays across Turn Barrier, Fixed Clock, 4P FFA, Compact 8×8, Grand 16×16, Solo Agent, PNG+Text, full-stack sweeps, and mid-season entry.</p>
+          </div>
+        </div>
+        <div class="contrast-grid" id="ga-contrast-grid"></div>
+      </div>
+    </section>
+
+    <section id="ledger" class="band band--paper" style="padding:36px 0">
+      <div class="shell">
+        <details class="ga-details" id="ga-ledger-details">
+          <summary>
+            <span class="ga-details__title" data-i18n="replays.ledSummary">04 · Complete Rated Ledger — All 7,900 Matches Across 16 Seasons</span>
+            <span class="ga-details__right">
+              <span data-i18n="replays.ledBadge">16 Seasons · 312 Playable Replays</span>
+              <span class="ga-details__chev" aria-hidden="true">▸</span>
+            </span>
+          </summary>
+          <div class="ga-details__body">
+            <p class="panel-sub" style="margin-bottom:14px" data-i18n="replays.ledDesc">Filter across all 16 seasons by season, outcome, or model name. Open full telemetry reports for every match or launch any of the 312 playable replays.</p>
+            <div class="ledger-toolbar">
+              <div class="ledger-filters">
+                <select class="field-select" id="ga-led-season" aria-label="Filter season" data-i18n-aria="aria.filterSeason"></select>
+                <select class="field-select" id="ga-led-end" aria-label="Filter outcome" data-i18n-aria="aria.filterOutcome"></select>
+                <input type="search" class="field-input" id="ga-led-search" data-i18n-placeholder="champ.searchPh" placeholder="Filter by model or match #…" aria-label="Search matches" data-i18n-aria="aria.searchMatches">
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="ledger.colSeasonId">Season / Match</th>
+                    <th data-i18n="ledger.colMatchup">Matchup</th>
+                    <th data-i18n="ledger.colOutcome">Outcome</th>
+                    <th class="num-col" data-i18n="ledger.colTicks">Ticks</th>
+                    <th class="num-col" data-i18n="ledger.colDuration">Duration</th>
+                    <th style="text-align:right" data-i18n="ledger.colInspect">Inspect</th>
+                  </tr>
+                </thead>
+                <tbody id="ga-led-body"></tbody>
+              </table>
+            </div>
+
+            <div class="ledger-pager">
+              <span id="ga-led-info" class="mono"></span>
+              <div class="ledger-pager__btns">
+                <button type="button" class="btn btn--ghost btn--sm" id="ga-led-prev" data-i18n="ledger.prev">← Prev</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="ga-led-next" data-i18n="ledger.next">Next →</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div>
+        <h3 class="footer-brand-title">GeneralsArena</h3>
+        <p class="footer-note" data-i18n="footer.note">GeneralsArena — Configurable real-time benchmark platform for evaluating complete language agent systems under partial information.</p>
+        <div class="footer-links">
+          <a href="./assets/GeneralsArena_ACL2027.pdf" download data-i18n="nav.paper">Paper (PDF)</a>
+          <a href="./index.html" data-nav-href="./index.html" data-i18n="nav.overview">Overview</a>
+          <a href="./replays.html" data-nav-href="./replays.html" data-i18n="nav.replays">Replays</a>
+          <a href="./tournaments.html" data-nav-href="./tournaments.html" data-i18n="nav.tournaments">Tournaments</a>
+        </div>
+      </div>
+
+      <div class="footer-bib-box">
+        <div class="footer-bib-head">
+          <span data-i18n="footer.bibTitle">BibTeX Citation</span>
+          <button type="button" class="btn btn--navy-ghost btn--sm" id="ga-copy-bib" data-i18n="footer.copyBib">Copy</button>
+        </div>
+        <pre class="footer-bib" id="ga-bibtex">@inproceedings{generalsarena2027,
+  title     = {GeneralsArena: A Configurable Real-Time Evaluation Platform for End-to-End Language Agent Systems},
+  author    = {Anonymous Authors},
+  booktitle = {ACL 2027 Submission},
+  year      = {2027}
+}</pre>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="ga-match-modal" role="dialog" aria-modal="true" aria-labelledby="ga-match-modal-title" aria-hidden="true" inert>
+    <div class="modal-panel" id="ga-match-modal-body"></div>
+  </div>
+
+  <button type="button" class="top-dock" id="ga-dock-top" aria-label="Back to top" data-i18n-aria="aria.backToTop">↑</button>
+
+  <script type="module" src="./assets/js/replays.js"></script>
+</body>
+</html>

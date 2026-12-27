@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <title>Tournaments &amp; Analysis — GeneralsArena</title>
+  <meta name="description" content="Explore all 16 benchmark seasons, 4 circuits, convergence trajectories, full-stack attribution, 46-model H2H comparator, simulation tables, and paper figures.">
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/shell.css">
+  <link rel="stylesheet" href="./assets/css/pages.css">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="shell site-nav__inner">
+      <a class="site-brand" aria-label="GeneralsArena" href="./index.html" data-nav-href="./index.html">
+        <svg class="site-brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <polygon points="16,8 23,12 23,20 16,24 9,20 9,12" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="16" cy="16" r="2.6" fill="currentColor" />
+        </svg>
+        <span>
+          <span class="site-brand__name">GeneralsArena</span>
+          <span class="site-brand__sub" data-i18n="nav.brandSub">Real-Time Agent Platform</span>
+        </span>
+      </a>
+
+      <nav class="nav-primary" aria-label="Primary navigation" data-i18n-aria="aria.primaryNav">
+        <a href="./index.html" data-page-nav="overview" data-nav-href="./index.html" data-i18n="nav.overview">Overview</a>
+        <a href="./replays.html" data-page-nav="replays" data-nav-href="./replays.html" data-i18n="nav.replays">Replays</a>
+        <a href="./tournaments.html" data-page-nav="tournaments" data-nav-href="./tournaments.html" data-i18n="nav.tournaments">Tournaments</a>
+      </nav>
+
+      <div class="nav-sec-wrap" id="ga-sec-dir">
+        <button type="button" class="nav-sec-trigger" id="ga-sec-trigger" aria-expanded="false" aria-controls="ga-sec-rail">
+          <span class="nav-sec-dot" aria-hidden="true"></span>
+          <span data-i18n="nav.sections">Sections</span>
+          <span class="nav-sec-current" id="ga-sec-current">Seasons</span>
+          <span class="nav-sec-chevron" aria-hidden="true">▸</span>
+        </button>
+        <div class="nav-sec-rail" id="ga-sec-rail" aria-hidden="true"></div>
+      </div>
+
+      <div class="nav-tools">
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="aria.language">
+          <button type="button" data-lang-btn="en" class="is-active">EN</button>
+          <button type="button" data-lang-btn="zh">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="subnav-strip" aria-label="Page sections" data-i18n-aria="aria.pageSections">
+    <div class="subnav-strip__wrap">
+      <div class="subnav-strip__inner" id="ga-subnav-inner"></div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="page-hero">
+      <div class="page-hero__bg" aria-hidden="true"></div>
+      <div class="page-hero__scrim" aria-hidden="true"></div>
+      <div class="shell page-hero__inner">
+        <div class="page-hero__copy">
+          <p class="page-hero__kicker" data-i18n="tourn.kicker">16 Benchmark Seasons · 46 Models · 123 System Configurations</p>
+          <h1 data-i18n="tourn.title">Tournaments, Trajectories &amp; Stack Analysis</h1>
+          <p data-i18n="tourn.lead">Explore all four benchmark circuits, 16 season standings with slide-over dossiers, convergence trajectories, full-stack attribution, 46-model H2H comparisons, and paper figures.</p>
+          <a class="page-hero__back" href="./index.html" data-nav-href="./index.html"><span aria-hidden="true">←</span> <span data-i18n="nav.backOverview">Back to Overview</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01: Four Circuits & 16 Season Standings -->
+    <section id="seasons" class="band band--paper">
+      <div class="shell">
+        <div class="sec-head">
+          <div class="sec-head__copy">
+            <div class="sec-eyebrow" data-i18n="tourn.seasonsEyebrow">01 · Four Circuits · 16 Seasons</div>
+            <h2 data-i18n="tourn.seasonsTitle">Interactive Standings &amp; Entrant Dossiers</h2>
+            <p class="sec-sub" data-i18n="tourn.seasonsDesc">Select a circuit and season to inspect Lapse-BT ratings, uncertainty bands, seat-swap calibration pairs, and per-entrant dossiers.</p>
+          </div>
+          <input type="search" class="field-input" id="ga-season-search" data-i18n-placeholder="tourn.searchPh" placeholder="Filter model, harness, or backend…" aria-label="Filter season standings" data-i18n-aria="aria.filterStandings">
+        </div>
+
+        <div class="circuits-grid" id="ga-circuits-grid"></div>
+        <div class="season-pills" id="ga-season-pills"></div>
+        <div class="season-meta-strip" id="ga-season-meta"></div>
+        <div class="panel panel--pad" id="ga-season-lb"></div>
+      </div>
+    </section>
+
+    <!-- 02: Trajectories, Bump & FFA Scatter -->
+    <section id="trajectories" class="band band--tint">
+      <div class="shell">
+        <div class="sec-head">
+          <div class="sec-head__copy">
+            <div class="sec-eyebrow" data-i18n="tourn.trajEyebrow">02 · Convergence &amp; Protocol Shifts</div>
+            <h2 data-i18n="tourn.trajTitle">Rating Trajectories, Protocol Bump Chart &amp; 4P FFA Transfer</h2>
+            <p class="sec-sub" data-i18n="tourn.trajDesc">Track how championship ladders converge over 300 matches, how newcomers lock in mid-season, and how rankings move under seven rule conditions.</p>
+          </div>
+        </div>
+
+        <div class="effects-stack">
+          <div class="chart-sheet">
+            <div class="chart-sheet__head">
+              <div class="champ-tabs" id="ga-traj-tabs"></div>
+              <div class="seg-group" id="ga-traj-mode" role="group" aria-label="Metric toggle" data-i18n-aria="aria.metricToggle"></div>
+            </div>
+            <div id="ga-traj-chart"></div>
+          </div>
+
+          <div class="chart-sheet">
+            <div class="chart-sheet__head">
+              <div>
+                <h3 class="panel-title" data-i18n="effects.bumpTitle">Seven-Condition Protocol Rank Shifts (16 Championship Models)</h3>
+                <p class="panel-sub" data-i18n="effects.bumpSub">From Real Time (ρ=1.00) through Solo, board scale, PNG+Text, Turn Barrier, and Fixed Clock (ρ=0.50).</p>
+              </div>
+            </div>
+            <div id="ga-tourn-bump"></div>
+          </div>
+
+          <div class="chart-sheet">
+            <div class="chart-sheet__head">
+              <div>
+                <h3 class="panel-title" data-i18n="effects.ffaTitle">1v1 vs. 4-Player Free-for-All Transfer (46 Models)</h3>
+                <p class="panel-sub" data-i18n="effects.ffaSub">Strong rank transfer (ρ=0.96) with rating compression from SD 261 to SD 213 across 900 four-player matches.</p>
+              </div>
+            </div>
+            <div id="ga-tourn-ffa"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: Full-Stack Attribution -->
+    <section id="attribution" class="band band--paper">
+      <div class="shell">
+        <div class="sec-head">
+          <div class="sec-head__copy">
+            <div class="sec-eyebrow" data-i18n="tourn.attrEyebrow">03 · Full-Stack Attribution</div>
+            <h2 data-i18n="tourn.attrTitle">Serving, Harness, Prompt &amp; External Alignment</h2>
+            <p class="sec-sub" data-i18n="tourn.attrDesc">Compare serving backends and quantization, cross-harness spreads, four tactical prompt tiers, and external benchmark correlations.</p>
+          </div>
+        </div>
+
+        <div class="chart-sheet">
+          <div class="chart-sheet__head">
+            <div class="champ-tabs" role="tablist">
+              <button type="button" class="pill-btn is-active" role="tab" aria-selected="true" data-attr-tab="serving" data-i18n="effects.tabServing">Serving &amp; Precision</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-attr-tab="harness" data-i18n="effects.tabHarness">Harness Spread</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-attr-tab="prompt" data-i18n="tourn.tabPrompt">Prompt Tiers</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-attr-tab="external" data-i18n="effects.tabExternal">External Alignment</button>
+            </div>
+          </div>
+          <div id="ga-attr-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: 46-Model Global H2H Comparator -->
+    <section id="comparator" class="band band--tint">
+      <div class="shell">
+        <div class="sec-head">
+          <div class="sec-head__copy">
+            <div class="sec-eyebrow" data-i18n="tourn.h2hEyebrow">04 · Model Comparator</div>
+            <h2 data-i18n="tourn.h2hTitle">46-Model Global Head-to-Head Explorer</h2>
+            <p class="sec-sub" data-i18n="tourn.h2hDesc">Pick any two models to inspect direct meetings across all 16 seasons and compare shared-season ratings.</p>
+          </div>
+        </div>
+
+        <div class="panel panel--pad">
+          <div class="h2h-controls">
+            <select class="field-select" id="ga-h2h-a" aria-label="Select first model" data-i18n-aria="aria.selectFirstModel"></select>
+            <button type="button" class="btn btn--ghost btn--sm" id="ga-h2h-swap" aria-label="Swap models" data-i18n-aria="aria.swapModels">⇄</button>
+            <select class="field-select" id="ga-h2h-b" aria-label="Select second model" data-i18n-aria="aria.selectSecondModel"></select>
+          </div>
+          <div id="ga-h2h-out"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: Simulation Validation & Paper Figures -->
+    <section id="figures" class="band band--paper">
+      <div class="shell">
+        <div class="sec-head">
+          <div class="sec-head__copy">
+            <div class="sec-eyebrow" data-i18n="tourn.figsEyebrow">05 · Simulation Validation &amp; Paper Figures</div>
+            <h2 data-i18n="tourn.figsTitle">96-Scenario Ladder Stress Tables &amp; Manuscript Figures</h2>
+            <p class="sec-sub" data-i18n="tourn.figsDesc">Review full ladder ablation tables and open high-resolution manuscript figures in the lightbox.</p>
+          </div>
+        </div>
+
+        <div class="chart-sheet" style="margin-bottom:22px">
+          <div class="chart-sheet__head">
+            <div class="champ-tabs" role="tablist">
+              <button type="button" class="pill-btn is-active" role="tab" aria-selected="true" data-sim-tab="ablations" data-i18n="tourn.simTabAbl">96-Scenario Ablation</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-sim-tab="families" data-i18n="tourn.simTabFam">10 Stress Families</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-sim-tab="finite_slot" data-i18n="tourn.simTabSlot">16-Slot Concurrency</button>
+            </div>
+          </div>
+          <div id="ga-sim-body"></div>
+        </div>
+
+        <div class="figs-grid" id="ga-figs-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div>
+        <h3 class="footer-brand-title">GeneralsArena</h3>
+        <p class="footer-note" data-i18n="footer.note">GeneralsArena — Configurable real-time benchmark platform for evaluating complete language agent systems under partial information.</p>
+        <div class="footer-links">
+          <a href="./assets/GeneralsArena_ACL2027.pdf" download data-i18n="nav.paper">Paper (PDF)</a>
+          <a href="./index.html" data-nav-href="./index.html" data-i18n="nav.overview">Overview</a>
+          <a href="./replays.html" data-nav-href="./replays.html" data-i18n="nav.replays">Replays</a>
+          <a href="./tournaments.html" data-nav-href="./tournaments.html" data-i18n="nav.tournaments">Tournaments</a>
+        </div>
+      </div>
+
+      <div class="footer-bib-box">
+        <div class="footer-bib-head">
+          <span data-i18n="footer.bibTitle">BibTeX Citation</span>
+          <button type="button" class="btn btn--navy-ghost btn--sm" id="ga-copy-bib" data-i18n="footer.copyBib">Copy</button>
+        </div>
+        <pre class="footer-bib" id="ga-bibtex">@inproceedings{generalsarena2027,
+  title     = {GeneralsArena: A Configurable Real-Time Evaluation Platform for End-to-End Language Agent Systems},
+  author    = {Anonymous Authors},
+  booktitle = {ACL 2027 Submission},
+  year      = {2027}
+}</pre>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Entrant Dossier Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="ga-dossier-drawer" role="dialog" aria-modal="true" aria-labelledby="ga-dossier-title" aria-hidden="true" inert>
+    <div class="drawer-panel" id="ga-dossier-body"></div>
+  </div>
+
+  <!-- Paper Figure Lightbox Modal -->
+  <div class="modal-backdrop" id="ga-fig-modal" role="dialog" aria-modal="true" aria-labelledby="ga-fig-modal-title" aria-hidden="true" inert>
+    <div class="modal-panel" style="width:min(980px,100%)" id="ga-fig-modal-body"></div>
+  </div>
+
+  <button type="button" class="top-dock" id="ga-dock-top" aria-label="Back to top" data-i18n-aria="aria.backToTop">↑</button>
+
+  <script type="module" src="./assets/js/tournaments.js"></script>
+</body>
+</html>

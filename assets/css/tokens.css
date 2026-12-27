@@ -1,0 +1,212 @@
+/* ==========================================================================
+   GeneralsArena v4 — Maritime Broadcast Almanac Design Tokens
+   Zero external CDNs. Brass strictly on dark bands; teal & copper on light.
+   ========================================================================== */
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("../fonts/NotoSansSC-Subset.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Serif SC";
+  src: url("../fonts/NotoSerifSC-Subset.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  /* Light editorial field */
+  --bg:            #eef3f2;
+  --bg-tint:       #e9f1ef;
+  --surface:       #fffefa;
+  --surface-soft:  #f5f9f8;
+  --surface-hover: #edf4f2;
+
+  /* Dark maritime stage */
+  --sea-0:         #0d2231;
+  --sea-1:         #102839;
+  --sea-2:         #142e40;
+  --sea-3:         #1c3b4c;
+  --stage-bg:      #0f2230;
+  --stage-panel:   #152b3b;
+  --stage-panel-2: #1c374a;
+  --stage-line:    rgba(235, 241, 240, 0.14);
+  --stage-ink:     #edf3f2;
+  --stage-muted:   #9eb3be;
+
+  /* Ink */
+  --ink:           #142e40;
+  --ink-2:         #3d5663;
+  --sub:           #3d5663;
+  --muted:         #4b626d;
+
+  /* Hairlines */
+  --line:          #d5e0df;
+  --line-soft:     #e6ebe9;
+  --line-strong:   #b8cac9;
+
+  /* Accents (restrained) */
+  --teal:          #205a60;
+  --teal-hover:    #17464b;
+  --teal-soft:     rgba(32, 90, 96, 0.09);
+  --teal-mid:      rgba(32, 90, 96, 0.18);
+  --copper:        #a14c30;
+  --copper-soft:   rgba(161, 76, 48, 0.10);
+  --brass:         #e6ce9d;
+  --brass-mid:     #cdb27e;
+  --brass-deep:    #ab9a73;
+  --brass-ink:     #7f6b3e;
+  --brass-soft:    rgba(230, 206, 157, 0.16);
+  --ok:            #2e7a56;
+
+  /* Categorical series */
+  --f1: #205a60;
+  --f2: #a14c30;
+  --f3: #2b5f8c;
+  --f4: #8f6a20;
+  --f5: #624d8a;
+  --f6: #2e7a56;
+  --f7: #9a5b4a;
+  --f8: #3b7b86;
+
+  /* Nav */
+  --nav-bg:        linear-gradient(115deg, #102839, #1c3b4c 65%, #102635);
+  --nav-border:    #ab9a73;
+  --nav-active:    #ebc785;
+  --nav-ink:       #edf3f2;
+  --nav-muted:     #b7cad3;
+
+  /* Typography */
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Songti SC", "Noto Serif SC", serif;
+  --font-sans:  Inter, "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-mono:  "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", monospace;
+
+  /* Grid, geometry & elevation */
+  --shell-w:      1344px;
+  --nav-h:        66px;
+  --subnav-h:     42px;
+  --radius-sm:    8px;
+  --radius:       12px;
+  --radius-card:  12px;
+  --radius-lg:    14px;
+  --shadow:       0 2px 10px rgba(16, 40, 57, 0.045), 0 1px 2px rgba(16, 40, 57, 0.03);
+  --shadow-hover: 0 8px 22px rgba(16, 40, 57, 0.085);
+  --shadow-stage: 0 18px 42px rgba(8, 22, 33, 0.30);
+
+  /* Motion */
+  --ease:   cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 150ms;
+  --t-med:  240ms;
+  --t-slow: 420ms;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 18px);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 450;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  overflow-x: clip;
+}
+
+html[lang^="zh"] {
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Noto Serif SC", "Songti SC", serif;
+  --font-sans:  Inter, "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono:  "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", monospace;
+}
+
+html[lang^="zh"] body {
+  line-height: 1.64;
+}
+
+html[lang^="zh"] .hero-kicker,
+html[lang^="zh"] .hero-telemetry__lbl,
+html[lang^="zh"] .sec-eyebrow,
+html[lang^="zh"] .site-brand__sub,
+html[lang^="zh"] .page-hero__kicker,
+html[lang^="zh"] .finding-slab__kicker {
+  font-family: var(--font-sans);
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
+html[lang^="zh"] em,
+html[lang^="zh"] i {
+  font-style: normal;
+}
+
+.no-upper {
+  text-transform: none;
+}
+
+img, svg, canvas, video {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.site-nav :focus-visible,
+.hero-cinema :focus-visible,
+.band-projection :focus-visible,
+.page-hero :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--brass);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

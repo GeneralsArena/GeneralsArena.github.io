@@ -1,0 +1,160 @@
+:root { --board-coast: none; }
+.board3d {
+  --b3d-text: #182b36;
+  --b3d-active: #244755;
+  --b3d-contrast: #f9f8f3;
+  --b3d-line: rgb(15 74 60 / 16%);
+  --b3d-overlay: rgb(255 253 246 / 80%);
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 8px;
+  color: var(--b3d-text);
+  background: linear-gradient(to bottom, #f6f3e8, #e7e1d2);
+  color-scheme: light;
+  font: 600 12px/1.3 var(--sans, sans-serif);
+}
+.board3d-cinema {
+  --b3d-text: #edece3;
+  --b3d-active: #f5cb83;
+  --b3d-contrast: #19282b;
+  --b3d-line: rgb(197 215 249 / 20%);
+  --b3d-overlay: rgb(7 19 34 / 87%);
+  color-scheme: dark;
+  background: radial-gradient(ellipse at 50% 46%, #203955, #060e1a 80%);
+}
+.stagegrid .boardwrap .board3d { max-width: min(720px, max(320px, calc(100vh - 220px))); }
+.board3d[hidden], .board3d-hud [hidden], .boardwrap #board[hidden], .pa-board-frame > canvas[hidden] {
+  display: none !important;
+}
+.board3d > canvas.board3d-canvas {
+  filter:saturate(.9) contrast(1.015);
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100% !important;
+  touch-action: none;
+  cursor: grab;
+}
+.board3d-cinema > canvas.board3d-canvas { filter: saturate(1.04) contrast(1.035); }
+.board3d > canvas.board3d-canvas:active { cursor: grabbing; }
+.board3d-hud {
+  position: absolute;
+  inset: 8px;
+  pointer-events: none;
+  user-select: none;
+}
+.board3d-shot, .board3d-modes, .board3d-hud select {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  background: var(--b3d-overlay);
+  border: 1px solid var(--b3d-line);
+  border-radius: 99px;
+  box-shadow: 0 3px 12px rgb(68 53 21 / 12%), inset 0 1px 0 rgb(255 255 255 / 45%);
+  backdrop-filter: blur(14px) saturate(125%);
+  white-space: nowrap;
+  color: inherit;
+}
+.board3d-shot { top: 0; left: 0; gap: 10px; padding: 6px 11px; max-width: calc(100% - 112px); box-sizing: border-box; }
+.board3d-shot span { font: 600 11.5px/1.4 var(--font-mono); overflow: hidden; text-overflow: ellipsis; }
+.board3d-shot meter { flex: none; width: 50px; height: 10px; border: 0; background: none; }
+.board3d-hud:has(select[hidden]) .board3d-shot { max-width: 100%; }
+.board3d-shot meter::-webkit-meter-bar { background: var(--b3d-line); border: none; }
+.board3d-shot meter::-webkit-meter-optimum-value { background: linear-gradient(90deg, #278563, #eab452, #e8793a); }
+.board3d-shot meter::-moz-meter-bar { background: var(--b3d-active); }
+.board3d-hud select {
+  pointer-events: auto;
+  top: 0;
+  right: 0;
+  height: 30px;
+  width: 106px;
+  padding: 0 8px;
+  cursor: pointer;
+  font: inherit;
+}
+.board3d-modes {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px;
+  gap: 2px;
+}
+.board3d-modes button { pointer-events: auto; }
+.board3d-modes button, .board3d-toggle button {
+  padding: 6px 13px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.board3d-modes button:hover { background: var(--b3d-line); }
+.board3d-modes button[aria-pressed="true"] { color: var(--b3d-contrast); background: var(--b3d-active); }
+.board3d-hud :focus-visible { outline: 2px solid var(--b3d-active); outline-offset: 2px; }
+.board3d-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 99px;
+  color: var(--ink-2, #47524c);
+  background: var(--paper-2, #ebe6db);
+  font: 600 12px/1.35 var(--font-mono);
+}
+.board3d-toggle button:hover { color: var(--pitch, #244755); }
+.board3d-toggle button[aria-pressed="true"] { color: var(--sheet, #f9f8f3); background: var(--pitch, #244755); }
+@container (max-width: 390px) {
+  .board3d-hud { inset: 4px; font-size: 11px; }
+  .board3d-shot { padding: 5px 7px; gap: 5px; max-width: calc(100% - 94px); }
+  .board3d-shot span { font-size: 10px; }
+  .board3d-shot meter { width: 26px; }
+  .board3d-hud select { height: 26px; width: 88px; padding: 0 5px; }
+  .board3d-modes button { padding: 4px 10px; }
+}
+@container (max-width: 280px) {
+  .board3d-shot { max-width: calc(100% - 74px); }
+  .board3d-shot meter { display: none; }
+  .board3d-modes button { padding-inline: 6px; }
+  .board3d-hud select { width: 68px; }
+}
+
+
+.board-cell-probe {
+  position:absolute; z-index:4; pointer-events:none; padding:8px 11px;
+  border-radius:6px; background:#0b2132f2; border:1px solid #f2e5c954; border-left:4px solid var(--side);
+  color:#fff9e9; font:600 13px/1.5 var(--ga-font, "PingFang SC", sans-serif);
+  font-variant-numeric:tabular-nums; white-space:nowrap; max-width:calc(100% - 12px);
+  overflow:hidden; text-overflow:ellipsis; box-shadow:0 3px 12px #0b1a2b42;
+}
+.board-cell-probe[hidden] {display:none;}
+.board-label-mode {
+  display:inline-flex; align-items:center; position:relative; flex:none; pointer-events:auto;
+  color:#f8f4e7; background:#0e2130df; border:1px solid #f7ebcd66;
+  border-radius:6px; box-shadow:0 2px 6px #02131f30; backdrop-filter:blur(9px);
+  font:600 13px/1.2 "PingFang SC","Microsoft YaHei",sans-serif;
+}
+.board-label-mode svg {position:absolute; left:8px; width:17px; height:17px; pointer-events:none; color:#f1d297;}
+.board-label-mode::after {
+  content:''; width:5px; height:5px; border-right:1.5px solid; border-bottom:1.5px solid;
+  transform:rotate(45deg); position:absolute; right:10px; top:calc(50% - 5px); pointer-events:none;
+}
+body .board-label-mode select {
+  appearance:none; cursor:pointer; padding:0 22px 0 31px; border:0; height:32px; min-height:0; margin:0;
+  background:transparent; color:inherit; font:inherit; line-height:normal; border-radius:5px; color-scheme:dark;
+}
+.board-label-mode:hover {border-color:#ffe0a2;}
+.board-label-mode:focus-within {outline:2px solid #ffdc89;outline-offset:1px;}
+@media(max-width:600px),(max-height:510px) {
+  .board-cell-probe {font-size:12px; padding:5px 8px;}
+  .board-label-mode {font-size:11px;}
+  .board-label-mode svg {width:14px;height:14px;left:6px;}
+  body .board-label-mode select {height:27px; padding-inline:23px 17px;}
+  .board-label-mode::after {right:7px;width:4px;height:4px;}
+}

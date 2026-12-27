@@ -1,184 +1,477 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="GeneralsArena: Evaluating End-to-End Agent Systems through Persistent Real-Time Competition. Experimental results, leaderboards, and match replays.">
-  <title>GeneralsArena</title>
-  <link rel="stylesheet" href="./style.css?v=14">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <title>GeneralsArena — Real-Time Agent Systems Benchmark</title>
+  <meta name="description" content="GeneralsArena: A configurable real-time evaluation platform for complete language agent systems across 16 seasons and 7,900 rated matches.">
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/shell.css">
+  <link rel="stylesheet" href="./assets/css/pages.css">
 </head>
 <body>
-  <header class="topbar">
-    <h1>GeneralsArena</h1>
-    <div class="topbar-actions">
-      <nav class="view-tabs" aria-label="Primary navigation">
-        <button class="active" data-view="overview">Overview</button>
-        <button data-view="leaderboards">Leaderboards</button>
-        <button data-view="records">Match Replays</button>
+  <header class="site-nav">
+    <div class="shell site-nav__inner">
+      <a class="site-brand" aria-label="GeneralsArena" href="./index.html" data-nav-href="./index.html">
+        <svg class="site-brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <polygon points="16,8 23,12 23,20 16,24 9,20 9,12" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="16" cy="16" r="2.6" fill="currentColor" />
+        </svg>
+        <span>
+          <span class="site-brand__name">GeneralsArena</span>
+          <span class="site-brand__sub" data-i18n="nav.brandSub">Real-Time Agent Platform</span>
+        </span>
+      </a>
+
+      <nav class="nav-primary" aria-label="Primary navigation" data-i18n-aria="aria.primaryNav">
+        <a href="./index.html" data-page-nav="overview" data-nav-href="./index.html" data-i18n="nav.overview">Overview</a>
+        <a href="./replays.html" data-page-nav="replays" data-nav-href="./replays.html" data-i18n="nav.replays">Replays</a>
+        <a href="./tournaments.html" data-page-nav="tournaments" data-nav-href="./tournaments.html" data-i18n="nav.tournaments">Tournaments</a>
       </nav>
-      <div class="topbar-status">
-        <span id="connection-dot" class="connection-dot"></span>
-        <span id="global-status">Loading results…</span>
+
+      <div class="nav-sec-wrap" id="ga-sec-dir">
+        <button type="button" class="nav-sec-trigger" id="ga-sec-trigger" aria-expanded="false" aria-controls="ga-sec-rail">
+          <span class="nav-sec-dot" aria-hidden="true"></span>
+          <span data-i18n="nav.sections">Sections</span>
+          <span class="nav-sec-current" id="ga-sec-current">Rules</span>
+          <span class="nav-sec-chevron" aria-hidden="true">▸</span>
+        </button>
+        <div class="nav-sec-rail" id="ga-sec-rail" aria-hidden="true"></div>
+      </div>
+
+      <div class="nav-tools">
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="aria.language">
+          <button type="button" data-lang-btn="en" class="is-active">EN</button>
+          <button type="button" data-lang-btn="zh">中文</button>
+        </div>
       </div>
     </div>
   </header>
 
-  <main id="overview-view" class="overview-view">
-    <section class="cover">
-      <div class="cover-copy">
-        <span class="eyebrow">END-TO-END AGENT EVALUATION</span>
-        <h2><span>Generals</span><span>Arena</span></h2>
-        <p>Evaluating End-to-End Agent Systems through Persistent Real-Time Competition</p>
-        <p class="cover-context">Runtime service × harness × fixed strategy prompt. Two entrants compete to capture the enemy Capital while the game advances during inference and communication.</p>
+  <nav class="subnav-strip" aria-label="Page sections" data-i18n-aria="aria.pageSections">
+    <div class="subnav-strip__wrap">
+      <div class="subnav-strip__inner" id="ga-subnav-inner"></div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- Band 0: Full-Bleed Animated Hero Cinema -->
+    <section class="hero-cinema" aria-label="Arena Showcase" data-i18n-aria="aria.arenaShowcase">
+      <div class="hero-cinema__stage">
+        <video
+          id="ga-hero-video"
+          class="hero-cinema__video"
+          src="./assets/media/arena_showcase.mp4"
+          poster="./assets/media/arena_showcase_poster.webp"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+        ></video>
+        <div class="hero-cinema__scrim" aria-hidden="true"></div>
+
+        <div class="shell hero-cinema__inner">
+          <div class="hero-cinema__copy">
+            <p class="hero-kicker" data-i18n="hero.kicker">Configurable Real-Time Evaluation</p>
+            <h1 class="hero-title" data-i18n="hero.title" data-i18n-html="1">Complete <em>Agent Systems</em>, Under Live Pressure</h1>
+            <p class="hero-lead" data-i18n="hero.lead">Daily agent workflows demand both reasoning quality and timely action while the world keeps moving. GeneralsArena evaluates complete model, serving, harness, and delegation stacks across configurable real-time protocols.</p>
+            <div class="hero-jumps">
+              <a class="jump-link jump-link--dark" href="./assets/GeneralsArena_ACL2027.pdf" download><span data-i18n="nav.paper">Paper (PDF)</span> <span aria-hidden="true">↓</span></a>
+              <a class="jump-link jump-link--dark" href="#championship"><span data-i18n="hero.linkChamp">Enter the Championship</span> <span aria-hidden="true">↓</span></a>
+              <a class="jump-link jump-link--dark" href="#theatre"><span data-i18n="hero.linkWatch">Watch a match</span> <span aria-hidden="true">↓</span></a>
+              <a class="jump-link jump-link--dark" href="./replays.html#archive" data-nav-href="./replays.html#archive"><span data-i18n="hero.linkArchive">All 300 replays</span> <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-vid-controls">
+          <button type="button" class="hero-vid-btn" id="ga-hero-play" aria-label="Pause background video" data-i18n-aria="aria.pauseVideo" title="Pause">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="0.8"/><rect x="9.5" y="2.5" width="3" height="11" rx="0.8"/></svg>
+          </button>
+        </div>
       </div>
-      <figure class="method-figure">
-        <iframe id="rules-tutorial" src="./assets/tutorial.html?v=4" title="GeneralsArena animated rules tutorial" allow="fullscreen" allowfullscreen></iframe>
-      </figure>
-      <button id="scroll-overview" class="scroll-cue" aria-label="View representative matches">↓</button>
+
+      <div class="hero-telemetry-wrap">
+        <div class="shell">
+          <div class="hero-telemetry">
+            <a class="hero-telemetry__cell" href="./tournaments.html" data-nav-href="./tournaments.html">
+              <span class="hero-telemetry__val">16</span>
+              <span class="hero-telemetry__lbl" data-i18n="hero.kpi1">Benchmark Seasons</span>
+              <span class="hero-telemetry__sub" data-i18n="hero.kpi1Sub">4 circuits · 1v1 &amp; 4P FFA</span>
+            </a>
+            <a class="hero-telemetry__cell" href="#championship">
+              <span class="hero-telemetry__val">46</span>
+              <span class="hero-telemetry__lbl" data-i18n="hero.kpi2">Models Evaluated</span>
+              <span class="hero-telemetry__sub" data-i18n="hero.kpi2Sub">17 harnesses · 5 backends</span>
+            </a>
+            <a class="hero-telemetry__cell" href="./replays.html#ledger" data-nav-href="./replays.html#ledger">
+              <span class="hero-telemetry__val">7,900</span>
+              <span class="hero-telemetry__lbl" data-i18n="hero.kpi3">Rated Matches</span>
+              <span class="hero-telemetry__sub" data-i18n="hero.kpi3Sub">Full ledgers &amp; telemetry</span>
+            </a>
+            <a class="hero-telemetry__cell" href="./replays.html#archive" data-nav-href="./replays.html#archive">
+              <span class="hero-telemetry__val">300</span>
+              <span class="hero-telemetry__lbl" data-i18n="hero.kpi4">Championship Replays</span>
+              <span class="hero-telemetry__sub" data-i18n="hero.kpi4Sub">Full flagship match archive</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
-    <section class="featured-section">
-      <div class="section-heading"><span class="eyebrow">REPRESENTATIVE MATCHES</span><h2>Competition in progress</h2><p>Eight decisive games sampled from the three main evaluations and two protocol comparisons.</p></div>
-      <div id="featured-grid" class="featured-grid"></div>
+
+    <!-- Band 1: Rules (Symmetric 1:1 Equal-Frame Split) -->
+    <section id="rules" class="band band--paper">
+      <div class="shell">
+        <div class="sec-head">
+          <div class="sec-head__copy">
+            <div class="sec-eyebrow" data-i18n="rules.eyebrow">01 · Rules</div>
+            <h2 data-i18n="rules.title">Fog, Territory, and Multi-Way Combat</h2>
+            <p class="sec-sub" data-i18n="rules.desc">Capture Capitals to eliminate; on timeout, rank by land then troops.</p>
+          </div>
+        </div>
+
+        <div class="rules-split">
+          <div class="rules-atlas">
+            <div class="rules-atlas__head">
+              <div>
+                <h3 class="rules-atlas__title" data-i18n="rules.atlasTitle">Core Terrain &amp; Fog-of-War Atlas</h3>
+                <p class="rules-atlas__hint" data-i18n="rules.atlasHint">Click or focus any of the six core board states to inspect production and vision rules.</p>
+              </div>
+            </div>
+            <div class="rules-loop" id="ga-rules-loop" aria-label="Core turn cycle" data-i18n-aria="aria.rulesLoop">
+              <span class="rules-loop__step" data-loop-step="observe"><span class="rules-loop__num">1</span><span data-i18n="rules.loopObserve">Observe (Fog)</span></span>
+              <span class="rules-loop__arrow" aria-hidden="true">→</span>
+              <span class="rules-loop__step is-lit" data-loop-step="produce"><span class="rules-loop__num">2</span><span data-i18n="rules.loopProduce">Produce (+1/10t · +1/25t)</span></span>
+              <span class="rules-loop__arrow" aria-hidden="true">→</span>
+              <span class="rules-loop__step" data-loop-step="move"><span class="rules-loop__num">3</span><span data-i18n="rules.loopMove">Move (Adj. ≥2)</span></span>
+              <span class="rules-loop__arrow" aria-hidden="true">→</span>
+              <span class="rules-loop__step is-lit" data-loop-step="resolve"><span class="rules-loop__num">4</span><span data-i18n="rules.loopResolve">Resolve (Multi-way)</span></span>
+            </div>
+            <div class="terrain-grid" id="ga-terrain-grid"></div>
+            <div class="terrain-detail" id="ga-terrain-detail"></div>
+          </div>
+
+          <aside class="combat-card" aria-label="Multi-way combat resolver" data-i18n-aria="aria.combatResolver">
+            <div>
+              <h3 class="combat-card__title" data-i18n="rules.clashTitle">Multi-Way Combat Resolver</h3>
+              <p class="combat-card__hint" data-i18n="rules.clashHint">Friendly troops merge, while a force captures a contested cell only if it outnumbers all opposing troops combined.</p>
+            </div>
+            <div class="clash-presets">
+              <button type="button" class="pill-btn is-active" data-clash-preset="10,6,2">10 vs 6 vs 2</button>
+              <button type="button" class="pill-btn" data-clash-preset="10,6,5">10 vs 6 vs 5</button>
+              <button type="button" class="pill-btn" data-clash-preset="10,6,0">10 vs 6</button>
+            </div>
+            <div class="clash-sliders">
+              <label class="clash-row">
+                <span style="color:#205a60" data-i18n="rules.forceA">Force A</span>
+                <input type="range" id="ga-clash-a" min="0" max="24" value="10">
+                <span class="clash-row__val" id="ga-clash-av">10</span>
+              </label>
+              <label class="clash-row">
+                <span style="color:#a14c30" data-i18n="rules.forceB">Force B</span>
+                <input type="range" id="ga-clash-b" min="0" max="24" value="6">
+                <span class="clash-row__val" id="ga-clash-bv">6</span>
+              </label>
+              <label class="clash-row">
+                <span style="color:#2b5f8c" data-i18n="rules.forceC">Force C</span>
+                <input type="range" id="ga-clash-c" min="0" max="24" value="2">
+                <span class="clash-row__val" id="ga-clash-cv">2</span>
+              </label>
+            </div>
+            <div class="clash-result" id="ga-clash-out"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: Complete Flagship Tournament Results Book -->
+    <section id="championship" class="band band--tint">
+      <div class="shell">
+        <div class="sec-head">
+          <div class="sec-head__copy">
+            <div class="sec-eyebrow" data-i18n="champ.eyebrow">02 · Flagship Tournament</div>
+            <h2 data-i18n="champ.title">Real-Time Championship</h2>
+            <p class="sec-sub" data-i18n="champ.desc">16 open-weight models · 300 live 1v1 matches · 12×12 board · unified agent harness.</p>
+          </div>
+          <a class="jump-link" href="./tournaments.html" data-nav-href="./tournaments.html" data-nav-season="rtc"><span data-i18n="champ.jumpHub">Open full season archive</span> <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="champ-tension">
+          <p class="champ-tension__quote" data-i18n="champ.tension">Nex-N2.5-mini finishes #1 by 11 rating points — yet CalibForge-35B-A3B wins 3 of their 5 meetings.</p>
+          <div class="champ-tension__stats" id="ga-champ-stats"></div>
+        </div>
+
+        <div class="champ-canvas champ-canvas--full">
+          <div class="champ-canvas__bar">
+            <div class="champ-tabs" role="tablist">
+              <button type="button" class="pill-btn is-active" role="tab" aria-selected="true" data-champ-tab="standings" data-i18n="champ.tabStandings">Standings</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-champ-tab="h2h" data-i18n="champ.tabH2H">Head-to-Head (16×16)</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-champ-tab="evolution" data-i18n="champ.tabEvo">Rating Evolution (0→300)</button>
+            </div>
+            <div class="champ-canvas__bar-right">
+              <div class="champ-canvas__meta" id="ga-champ-meta"></div>
+              <button type="button" class="champ-pin-clear" id="ga-champ-clear" style="display:none" data-i18n="champ.clearPin">Clear pin</button>
+            </div>
+          </div>
+          <div id="ga-champ-body"></div>
+        </div>
+
+        <details class="ga-details ga-details--spaced" id="ga-champ-ledger-details">
+          <summary>
+            <span class="ga-details__title" data-i18n="champ.ledgerSummary">Championship Match Ledger — All 300 Matches &amp; Telemetry</span>
+            <span class="ga-details__right">
+              <span data-i18n="champ.ledgerBadge">300 Playable Replays · 219 Decisive · 81 Timeouts</span>
+              <span class="ga-details__chev" aria-hidden="true">▸</span>
+            </span>
+          </summary>
+          <div class="ga-details__body">
+            <div class="ledger-toolbar">
+              <div>
+                <p class="panel-sub" data-i18n="champ.ledgerSub">Filter all 300 flagship matches by model or outcome, inspect full telemetry reports, or play any match directly in the theatre below.</p>
+              </div>
+              <div class="ledger-filters">
+                <input type="search" class="field-input" id="ga-champ-search" data-i18n-placeholder="champ.searchPh" placeholder="Filter by model or match #…" aria-label="Filter matches" data-i18n-aria="aria.filterMatches">
+                <select class="field-select" id="ga-champ-filter" aria-label="Filter outcome" data-i18n-aria="aria.filterOutcome">
+                  <option value="all" data-i18n="champ.filterAll">All outcomes</option>
+                  <option value="elim" data-i18n="champ.filterElim">Decisive (219)</option>
+                  <option value="time" data-i18n="champ.filterTime">Timeout (81)</option>
+                </select>
+                <a class="jump-link" href="./replays.html#archive" data-nav-href="./replays.html#archive"><span data-i18n="champ.openArchive">Full 300-match archive</span> <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="ledger.colId">Match</th>
+                    <th data-i18n="ledger.colMatchup">Matchup</th>
+                    <th data-i18n="ledger.colOutcome">Outcome</th>
+                    <th class="num-col" data-i18n="ledger.colTicks">Ticks</th>
+                    <th class="num-col" data-i18n="ledger.colDuration">Duration</th>
+                    <th style="text-align:right" data-i18n="ledger.colInspect">Inspect</th>
+                  </tr>
+                </thead>
+                <tbody id="ga-champ-ledger-body"></tbody>
+              </table>
+            </div>
+
+            <div class="ledger-pager">
+              <span id="ga-champ-ledger-info" class="mono"></span>
+              <div class="ledger-pager__btns">
+                <button type="button" class="btn btn--ghost btn--sm" id="ga-champ-prev" data-i18n="ledger.prev">← Prev</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="ga-champ-next" data-i18n="ledger.next">Next →</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Band 3: Full-Width Match Theatre + Symmetric 6-Card Strip -->
+    <section id="theatre" class="band-projection">
+      <div class="shell">
+        <div class="sec-head">
+          <div class="sec-head__copy">
+            <div class="sec-eyebrow" data-i18n="theatre.eyebrow">03 · Interactive Match Theatre</div>
+            <h2 data-i18n="theatre.title">Watch Real Matches Tick by Tick in 3D &amp; 2D</h2>
+            <p class="sec-sub" data-i18n="theatre.desc">Switch between omniscient broadcast view and each seat's true Fog-of-War perspective, scrub any tick, or jump via timeline event diamonds.</p>
+          </div>
+          <a class="jump-link jump-link--dark" href="./replays.html#archive" data-nav-href="./replays.html#archive"><span data-i18n="theatre.jumpAll">Explore all 300 championship replays &amp; 12 contrasts</span> <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div id="ga-home-theatre"></div>
+
+        <div class="theatre-strip-wrap">
+          <div class="theatre-strip__head">
+            <span class="theatre-strip__label" data-i18n="theatre.stripLabel">Diverse Match Showcase · 3 Championship + 3 Protocol Contrasts</span>
+            <span class="theatre-strip__hint" id="ga-theatre-preview"></span>
+          </div>
+          <div class="theatre-strip" id="ga-theatre-strip" aria-label="Featured match replays" data-i18n-aria="aria.featuredReplays"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: Configurable Design → Real-World Proxy -->
+    <section id="axes" class="band band--paper">
+      <div class="shell">
+        <div class="sec-head">
+          <div class="sec-head__copy">
+            <div class="sec-eyebrow" data-i18n="axes.eyebrow">04 · Configurable Protocol Design</div>
+            <h2 data-i18n="axes.title">Configurable Design → Real-World Proxy</h2>
+            <p class="sec-sub" data-i18n="axes.desc">Five independent protocol dials map real-world agent deployment pressures onto one controlled environment.</p>
+          </div>
+        </div>
+
+        <div class="dials-block">
+          <div class="dials-grid dial-rail" id="ga-dials-grid" role="tablist" aria-label="Configurable protocol axes" data-i18n-aria="aria.protocolAxes"></div>
+          <div class="dial-detail dial-map" id="ga-dial-detail"></div>
+        </div>
+
+        <div class="subblock-head">
+          <h3 class="subblock-title" data-i18n="axes.chipsTitle">Contrast Seasons in the Paper</h3>
+          <a class="jump-link" href="./tournaments.html" data-nav-href="./tournaments.html"><span data-i18n="axes.chipsLink">Open Tournaments hub</span> <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="season-chips" id="ga-season-chips"></div>
+      </div>
+    </section>
+
+    <!-- Band 5: Contrast Effects -->
+    <section id="effects" class="band band--tint">
+      <div class="shell">
+        <div class="sec-head">
+          <div class="sec-head__copy">
+            <div class="sec-eyebrow" data-i18n="effects.eyebrow">05 · Effects</div>
+            <h2 data-i18n="effects.title">What Moves Rankings When the Dial Turns</h2>
+            <p class="sec-sub" data-i18n="effects.desc">Protocol shifts, 46-model transfer, stack attribution, and external benchmark alignment.</p>
+          </div>
+          <a class="jump-link" href="./tournaments.html#attribution" data-nav-href="./tournaments.html#attribution"><span data-i18n="effects.jumpHub">Open full analysis, H2H comparator &amp; paper figures</span> <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="effects-stack">
+          <div class="chart-sheet">
+            <div class="chart-sheet__head">
+              <div>
+                <h3 class="panel-title" data-i18n="effects.bumpTitle">Seven-Condition Protocol Rank Shifts (16 Championship Models)</h3>
+                <p class="panel-sub" data-i18n="effects.bumpSub">From Real Time (ρ=1.00) through Solo, board scale, PNG+Text, Turn Barrier, and Fixed Clock (ρ=0.50).</p>
+              </div>
+            </div>
+            <div id="ga-home-bump"></div>
+          </div>
+
+          <div class="chart-sheet" id="ga-ffa-sheet">
+            <div class="chart-sheet__head">
+              <div>
+                <h3 class="panel-title" data-i18n="effects.ffaTitle">1v1 vs. 4-Player Free-for-All Transfer (46 Models)</h3>
+                <p class="panel-sub" data-i18n="effects.ffaSub">Strong rank transfer (ρ=0.96) with rating compression from SD 261 to SD 213 across 900 four-player matches.</p>
+              </div>
+            </div>
+            <div id="ga-home-ffa"></div>
+          </div>
+
+          <details class="ga-details" id="ga-effects-sheet-details">
+            <summary>
+              <span class="ga-details__title" data-i18n="effects.sheetSummary">Stack Attribution &amp; External Alignment — Detailed Breakdowns</span>
+              <span class="ga-details__right">
+                <span data-i18n="effects.sheetBadge">Serving · Harness · τ²-bench &amp; Terminal-Bench</span>
+                <span class="ga-details__chev" aria-hidden="true">▸</span>
+              </span>
+            </summary>
+            <div class="ga-details__body">
+              <div class="chart-sheet__head">
+                <h3 class="panel-title" data-i18n="effects.sheetTitle">Stack Attribution &amp; External Alignment</h3>
+                <div class="champ-tabs" role="tablist">
+                  <button type="button" class="pill-btn is-active" role="tab" aria-selected="true" data-sheet-tab="serving" data-i18n="effects.tabServing">Serving &amp; Precision</button>
+                  <button type="button" class="pill-btn" role="tab" aria-selected="false" data-sheet-tab="harness" data-i18n="effects.tabHarness">Harness Spread</button>
+                  <button type="button" class="pill-btn" role="tab" aria-selected="false" data-sheet-tab="external" data-i18n="effects.tabExternal">External Alignment</button>
+                </div>
+              </div>
+              <div id="ga-effects-sheet-body"></div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 6: Key Experimental Findings (3 Equal Architectural Slabs) -->
+    <section id="findings" class="band band--paper">
+      <div class="shell">
+        <div class="sec-head">
+          <div class="sec-head__copy">
+            <div class="sec-eyebrow" data-i18n="findings.eyebrow">06 · Experimental Findings</div>
+            <h2 data-i18n="findings.title">Key Experimental Findings</h2>
+          </div>
+        </div>
+
+        <div class="findings-slabs">
+          <article class="finding-slab">
+            <span class="finding-slab__kicker" data-i18n="findings.c1Kicker">Full-Stack Sensitivity</span>
+            <div class="finding-slab__metric" data-i18n="findings.c1Metric">163.0 · 112.8 · +34.6</div>
+            <h3 class="finding-slab__title" data-i18n="findings.c1Title">How serving, harnesses, and prompts affect ratings</h3>
+            <p class="finding-slab__body" data-i18n="findings.c1Body">The mean absolute rating gap was 163.0 points across 34 serving contrasts and 112.8 points for matched vLLM harness pairs. Strategic prompts improved ratings for 12 of 16 models, averaging +34.6 points (p = 0.051). Ratings added predictive signal beyond speed and reliability.</p>
+          </article>
+
+          <article class="finding-slab finding-slab--copper">
+            <span class="finding-slab__kicker" data-i18n="findings.c2Kicker">Real-World Alignment</span>
+            <div class="finding-slab__metric" data-i18n="findings.c2Metric">ρ 0.83 / 0.82</div>
+            <h3 class="finding-slab__title" data-i18n="findings.c2Title">Live play tracks external agent benchmarks</h3>
+            <p class="finding-slab__body" data-i18n="findings.c2Body">Aligns with τ²-Qwen (0.83), τ²-Gemma (0.73), and Terminal-Bench All (0.82); protocol shifts span Solo (0.97), 4P FFA (0.96), Scale (0.86–0.93), PNG+Text (0.80), Turn Barrier (0.66), and Fixed Clock (0.50).</p>
+          </article>
+
+          <article class="finding-slab finding-slab--slate">
+            <span class="finding-slab__kicker" data-i18n="findings.c3Kicker">Ladder Reliability</span>
+            <div class="finding-slab__metric" data-i18n="findings.c3Metric">87 / 96</div>
+            <h3 class="finding-slab__title" data-i18n="findings.c3Title">Joint Lapse-BT refits stabilize dynamic ladders</h3>
+            <p class="finding-slab__body" data-i18n="findings.c3Body">Outperforms legacy TrueSkill across all 10 stress families (87 of 96 simulated scenarios) while cleanly recovering mid-season entrant additions.</p>
+          </article>
+        </div>
+
+        <div class="findings-footnote">
+          <span data-i18n="findings.simNote">Full 96-scenario ablation, 10 stress families, and 16-slot concurrency simulation tables live in the Tournaments archive.</span>
+          <a class="jump-link" href="./tournaments.html#figures" data-nav-href="./tournaments.html#figures"><span data-i18n="findings.simLink">View simulation tables &amp; paper figures</span> <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 7: Technical Details (Collapsed by Default) -->
+    <section id="tech" class="band band--tint" style="padding:28px 0">
+      <div class="shell">
+        <details class="ga-details" id="ga-tech-details">
+          <summary>
+            <span class="ga-details__title" data-i18n="tech.summary">07 · Technical Details — Canonical MCP Tools &amp; Action Receipts</span>
+            <span class="ga-details__right">
+              <span data-i18n="tech.summaryBadge">19 Tools · 6 Delegation · 2 Traces</span>
+              <span class="ga-details__chev" aria-hidden="true">▸</span>
+            </span>
+          </summary>
+          <div class="ga-details__body">
+            <div class="mcp-groups-grid" id="ga-mcp-groups"></div>
+            <div class="trace-tabs" id="ga-trace-tabs"></div>
+            <div class="trace-log" id="ga-trace-log"></div>
+          </div>
+        </details>
+      </div>
     </section>
   </main>
 
-  <section id="records-view" class="records-view" hidden>
-    <nav id="group-tabs" class="group-tabs" aria-label="Evaluation groups"></nav>
-
-    <main class="layout">
-      <aside class="sidebar">
-        <div class="sidebar-heading">
-          <h2 id="group-title">Evaluation</h2>
-          <button id="refresh" class="icon-button" title="Refresh">↻</button>
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div>
+        <h3 class="footer-brand-title">GeneralsArena</h3>
+        <p class="footer-note" data-i18n="footer.note">GeneralsArena — Configurable real-time benchmark platform for evaluating complete language agent systems under partial information.</p>
+        <div class="footer-links">
+          <a href="./assets/GeneralsArena_ACL2027.pdf" download data-i18n="nav.paper">Paper (PDF)</a>
+          <a href="./index.html" data-nav-href="./index.html" data-i18n="nav.overview">Overview</a>
+          <a href="./replays.html" data-nav-href="./replays.html" data-i18n="nav.replays">Replays</a>
+          <a href="./tournaments.html" data-nav-href="./tournaments.html" data-i18n="nav.tournaments">Tournaments</a>
         </div>
-        <label class="search">
-          <span>⌕</span>
-          <input id="search" type="search" placeholder="Search matches">
-        </label>
-        <label class="participant-filter">
-          <span>Entrant</span>
-          <select id="participant-filter">
-            <option value="">All entrants</option>
-          </select>
-        </label>
-        <label class="status-filter">
-          <span>Status</span>
-          <select id="status-filter">
-            <option value="*">All</option>
-            <option value="completed">Completed</option>
-            <option value="failed">Failed</option>
-          </select>
-        </label>
-        <label class="outcome-filter">
-          <span>Outcome</span>
-          <select id="outcome-filter">
-            <option value="*">All</option>
-            <option value="draw">Draw</option>
-            <option value="decisive">Decisive</option>
-          </select>
-        </label>
-        <label class="tick-filter">
-          <span>Final tick</span>
-          <span class="tick-range"><input id="tick-min" type="number" min="0" placeholder="Min"><i>–</i><input id="tick-max" type="number" min="0" placeholder="Max"></span>
-        </label>
-        <section class="artifact-section">
-          <h3>Matches</h3>
-          <div id="runs" class="artifact-list"></div>
-          <div class="pager">
-            <button id="previous-runs" class="icon-button" title="Previous page">‹</button>
-            <span id="run-page-label">0–0 / 0</span>
-            <button id="next-runs" class="icon-button" title="Next page">›</button>
-          </div>
-        </section>
-      </aside>
-
-      <section class="content">
-        <div id="welcome" class="welcome panel">
-          <div class="welcome-mark">⌁</div>
-          <h2>Select a match</h2>
-          <p>Inspect the replay, recent decisions, and key events.</p>
-        </div>
-
-        <div id="run-view" hidden>
-          <div class="workspace">
-            <section class="panel board-panel">
-              <div class="board-heading">
-                <div>
-                  <span class="eyebrow">REPLAY</span>
-                  <strong id="frame-label">Waiting for replay</strong>
-                </div>
-                <div class="playback">
-                  <button id="previous" class="icon-button" title="Previous tick">‹</button>
-                  <button id="play" class="icon-button" title="Play">▶</button>
-                  <button id="next" class="icon-button" title="Next tick">›</button>
-                  <label class="speed-control">
-                    <span>Speed</span>
-                    <select id="playback-speed">
-                      <option value="1">1×</option>
-                      <option value="2">2×</option>
-                      <option value="4">4×</option>
-                      <option value="8">8×</option>
-                      <option value="16">16×</option>
-                      <option value="32" selected>32×</option>
-                      <option value="64">64×</option>
-                      <option value="128">128×</option>
-                    </select>
-                  </label>
-                  <span id="replay-mode" class="replay-mode">Exact replay</span>
-                </div>
-              </div>
-              <div class="canvas-wrap">
-                <canvas id="board" width="900" height="900"></canvas>
-                <div id="board-empty" class="board-empty">No replay loaded</div>
-              </div>
-              <div class="timeline-row">
-                <input
-                  id="timeline"
-                  type="range"
-                  min="0"
-                  max="0"
-                  value="0"
-                  list="timeline-marks"
-                >
-                <datalist id="timeline-marks"></datalist>
-                <label class="tick-control">
-                  <span>Tick</span>
-                  <input id="tick-input" type="number" min="0" max="0" value="0">
-                </label>
-                <output id="timeline-count">/ 0</output>
-              </div>
-              <div id="players" class="player-strip"></div>
-            </section>
-
-            <section class="panel inspector">
-              <div class="tabs" role="tablist">
-                <button data-tab="info" class="active">Overview</button>
-                <button data-tab="events">Key Events</button>
-                <button data-tab="decisions">Recent Decisions</button>
-                <button data-tab="agents">Models / Agents</button>
-              </div>
-              <div id="detail" class="detail"></div>
-            </section>
-          </div>
-        </div>
-      </section>
-    </main>
-  </section>
-
-  <main id="leaderboards-view" class="leaderboards-view" hidden>
-    <aside class="tournament-sidebar">
-      <div class="tournament-sidebar-heading">
-        <div>
-          <span class="eyebrow">TOURNAMENTS</span>
-          <h2>Evaluations</h2>
-        </div>
-        <button id="refresh-leaderboards" class="icon-button" title="Refresh">↻</button>
       </div>
-      <div id="tournament-list" class="tournament-list"></div>
-    </aside>
-    <section id="leaderboard-detail" class="leaderboard-detail"></section>
-  </main>
 
-  <script src="./app.js?v=13"></script>
+      <div class="footer-bib-box">
+        <div class="footer-bib-head">
+          <span data-i18n="footer.bibTitle">BibTeX Citation</span>
+          <button type="button" class="btn btn--navy-ghost btn--sm" id="ga-copy-bib" data-i18n="footer.copyBib">Copy</button>
+        </div>
+        <pre class="footer-bib" id="ga-bibtex">@inproceedings{generalsarena2027,
+  title     = {GeneralsArena: A Configurable Real-Time Evaluation Platform for End-to-End Language Agent Systems},
+  author    = {Anonymous Authors},
+  booktitle = {ACL 2027 Submission},
+  year      = {2027}
+}</pre>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Match Telemetry Report Modal -->
+  <div class="modal-backdrop" id="ga-match-modal" role="dialog" aria-modal="true" aria-labelledby="ga-match-modal-title" aria-hidden="true" inert>
+    <div class="modal-panel" id="ga-match-modal-body"></div>
+  </div>
+
+  <button type="button" class="top-dock" id="ga-dock-top" aria-label="Back to top" data-i18n-aria="aria.backToTop">↑</button>
+
+  <script type="module" src="./assets/js/home.js"></script>
 </body>
 </html>
