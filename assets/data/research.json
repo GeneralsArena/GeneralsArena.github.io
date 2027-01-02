@@ -3110,7 +3110,7 @@
     {
       "entry_id": "e6-66e8d8c807af8157+vllm-bf16",
       "model": "Apodex-1.1-mini",
-      "factor": "backend",
+      "factor": "backend x precision",
       "label": "vLLM BF16",
       "score": 1092.7,
       "delta": -205.1,
@@ -3425,7 +3425,7 @@
     "e2_pos_count": 12,
     "e2_total_models": 16,
     "e2_mean_delta": 34.6,
-    "e2_sign_p": 0.051,
+    "e2_wilcoxon_p": 0.051,
     "e2_models": [
       {
         "model": "Qwen3.8-27B",
@@ -3665,7 +3665,7 @@
       {
         "model": "BigBang-v1",
         "duel_score": 1178.3,
-        "ffa_score": 1178.0,
+        "ffa_score": 1178.1,
         "duel_rank": 11,
         "ffa_rank": 9,
         "rank_delta": 2,
@@ -3686,7 +3686,7 @@
       },
       {
         "model": "Ornith-1.5-9B",
-        "duel_score": 1118.0,
+        "duel_score": 1118.1,
         "ffa_score": 1081.0,
         "duel_rank": 13,
         "ffa_rank": 15,
@@ -3797,7 +3797,7 @@
       {
         "model": "Qwen3.5-9B",
         "duel_score": 981.2,
-        "ffa_score": 1066.0,
+        "ffa_score": 1066.1,
         "duel_rank": 23,
         "ffa_rank": 18,
         "rank_delta": 5,
@@ -3834,7 +3834,7 @@
         "duel_rank": 26,
         "ffa_rank": 21,
         "rank_delta": 5,
-        "score_delta": 80.3,
+        "score_delta": 80.4,
         "n_configs": 2,
         "is_canonical": true
       },
@@ -3867,13 +3867,13 @@
         "duel_rank": 29,
         "ffa_rank": 30,
         "rank_delta": -1,
-        "score_delta": 36.5,
+        "score_delta": 36.6,
         "n_configs": 3,
         "is_canonical": false
       },
       {
         "model": "granite-4.2-3b",
-        "duel_score": 860.9,
+        "duel_score": 860.8,
         "ffa_score": 938.1,
         "duel_rank": 30,
         "ffa_rank": 29,
@@ -3911,7 +3911,7 @@
         "duel_rank": 33,
         "ffa_rank": 34,
         "rank_delta": -1,
-        "score_delta": 26.9,
+        "score_delta": 27.0,
         "n_configs": 2,
         "is_canonical": false
       },
@@ -3972,7 +3972,7 @@
       },
       {
         "model": "Qwen3.5-2B",
-        "duel_score": 654.4,
+        "duel_score": 654.3,
         "ffa_score": 804.6,
         "duel_rank": 39,
         "ffa_rank": 36,
